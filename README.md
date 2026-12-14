@@ -5,10 +5,13 @@
 <img src="./img/PDFOSC_Logo.png" width="150" alt="PDFOSC Logo" align="left"/>
 
 </br>
-PDFOSC is a native desktop PDF viewer application that supports Open Sound Control (OSC). </br>
+PDFOSC 3 is a native PDF presenter with Open Sound Control. This module speaks the same OSC addresses as before.</br>
 This module enables OSC communications between Companion and PDFOSC.</br>
 <b>To avoid confusion during live events, PDFOSC sends page feedback only while presenting.</br>
 At rest it reports 0/0 and state idle, so non-active machines cannot be mistaken for the live source.</b></br>
+<p>Cue is a check in PDFOSC, under Config → Mode → Operator. This module does not switch it. Next, Previous, First and Last always move the page on air. They do not send the page prepared on the operator window. Enter on the PDFOSC window does that.</p>
+<p>Next and Previous skip hidden pages. First and Last land on those pages, hidden or not.</p>
+<p>Enter Presentation starts the show: fullscreen on one screen, or the projector on a second screen. Exit Presentation leaves it. Feedback of the live page is sent while the show is on.</p>
 </br>
 </br>
 With this module, you can:</br>

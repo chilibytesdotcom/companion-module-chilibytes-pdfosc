@@ -2,10 +2,16 @@
 
 ## Introduction
 
-This module integrates the PDFOSC viewer with Bitfocus Companion. </br>
+PDFOSC 3 is a native PDF presenter with Open Sound Control. This module speaks the same OSC addresses as before. </br>
 Enables bi-directional OSC communication for remote control and monitoring of PDF documents. </br>
 <b> To avoid confusion during live events, page feedback (current and total pages) is sent by PDFOSC only while presenting.</br>
 At rest PDFOSC reports 0/0 and state 1 (idle), so a non-active machine cannot be mistaken for the live source. </b></br>
+
+Cue is a check in PDFOSC, under Config → Mode → Operator. This module does not switch it. Next, Previous, First and Last always move the page on air. They do not send the page prepared on the operator window. Enter on the PDFOSC window does that.
+
+Next and Previous skip hidden pages. First and Last land on those pages, hidden or not.
+
+Enter Presentation starts the show: fullscreen on one screen, or the projector on a second screen. Exit Presentation leaves it. Feedback of the live page is sent while the show is on.
 
 ## Module Configuration
 
@@ -21,15 +27,15 @@ In PDFOSC, open **Config → OSC…** and set **IP Address** (Output Settings) t
 
 This module provides the following actions to control your PDF documents:
 
-| Action                   | &nbsp;&nbsp;Description                                                                         |
-| ------------------------ | ----------------------------------------------------------------------------------------------- |
-| Next                     | &nbsp;&nbsp;Navigate to the next page                                                           |
-| Previous                 | &nbsp;&nbsp;Navigate to the previous page                                                       |
-| First Page               | &nbsp;&nbsp;Jump to the first page of the document                                              |
-| Last Page                | &nbsp;&nbsp;Jump to the last page of the document                                               |
-| Enter Presentation Mode  | &nbsp;&nbsp;Start the presentation (PDFOSC picks projector or single-screen mode). Does nothing if already presenting (PDFOSC 3.1 or later) or if no PDF is open |
-| Exit Presentation Mode   | &nbsp;&nbsp;End the presentation. This is the only action that ends a show                      |
-| Toggle Presentation Mode | &nbsp;&nbsp;Exit if the module knows a presentation is active, otherwise enter                  |
+| Action                   | &nbsp;&nbsp;Description                                                                                                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Next                     | &nbsp;&nbsp;Next visible page. A hidden page is skipped                                                                                                                    |
+| Previous                 | &nbsp;&nbsp;Previous visible page. A hidden page is skipped                                                                                                                |
+| First Page               | &nbsp;&nbsp;First page of the PDF, hidden or not                                                                                                                           |
+| Last Page                | &nbsp;&nbsp;Last page of the PDF, hidden or not                                                                                                                            |
+| Enter Presentation Mode  | &nbsp;&nbsp;Start the show. One screen goes fullscreen. A second screen opens the projector. Does nothing if already presenting (PDFOSC 3.1 or later) or if no PDF is open |
+| Exit Presentation Mode   | &nbsp;&nbsp;End the presentation. This is the only action that ends a show                                                                                                 |
+| Toggle Presentation Mode | &nbsp;&nbsp;Exit if the module knows a presentation is active, otherwise enter                                                                                             |
 
 </br>
 
@@ -37,10 +43,10 @@ This module provides the following actions to control your PDF documents:
 
 These feedbacks change the button style:
 
-| Feedback                      | Description                                                       |
-| ----------------------------- | ----------------------------------------------------------------- |
-| Test Mode Indicator           | Active while PDFOSC reports Test state (green background)         |
-| Presentation Mode Indicator   | Active while PDFOSC reports a live presentation (shows PRESENTING) |
+| Feedback                    | Description                                                        |
+| --------------------------- | ------------------------------------------------------------------ |
+| Test Mode Indicator         | Active while PDFOSC reports Test state (green background)          |
+| Presentation Mode Indicator | Active while PDFOSC reports a live presentation (shows PRESENTING) |
 
 </br>
 
@@ -48,13 +54,13 @@ These feedbacks change the button style:
 
 The module provides these variables for use in buttons and other modules, for example `$(PDFOSC:current)/$(PDFOSC:total)`:
 
-| Variable         | Description                                                 |
-| ---------------- | ----------------------------------------------------------- |
-| `current`        | Current page number (`-` when idle)                         |
-| `total`          | Total pages number (`-` when idle)                          |
-| `state`          | Normal, Test or Presentation                                |
-| `isPresentation` | Indicates if presentation mode is active (Yes/No)           |
-| `isTestMode`     | Indicates if PDFOSC is in Test state (Yes/No)               |
+| Variable         | Description                                       |
+| ---------------- | ------------------------------------------------- |
+| `current`        | Current page number (`-` when idle)               |
+| `total`          | Total pages number (`-` when idle)                |
+| `state`          | Normal, Test or Presentation                      |
+| `isPresentation` | Indicates if presentation mode is active (Yes/No) |
+| `isTestMode`     | Indicates if PDFOSC is in Test state (Yes/No)     |
 
 </br>
 
@@ -83,15 +89,15 @@ For information about installing and configuring the PDFOSC application, please 
 
 ## Troubleshooting
 
-| Issue                    | &nbsp;&nbsp;&nbsp;&nbsp;Solution                                                      |
-| ------------------------ | ------------------------------------------------------------------------------------- |
-| Cannot connect to PDFOSC | &nbsp;&nbsp;&nbsp;&nbsp;Check IP address, ports and ensure PDFOSC is running          |
-| Cannot connect to PDFOSC | &nbsp;&nbsp;&nbsp;&nbsp;Check network connectivity and firewall settings              |
-| Actions not working      | &nbsp;&nbsp;&nbsp;&nbsp;Confirm a PDF document is open in PDFOSC                      |
-| Actions not working      | &nbsp;&nbsp;&nbsp;&nbsp;Verify Remote IP and port settings match PDFOSC configuration |
+| Issue                    | &nbsp;&nbsp;&nbsp;&nbsp;Solution                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Cannot connect to PDFOSC | &nbsp;&nbsp;&nbsp;&nbsp;Check IP address, ports and ensure PDFOSC is running                                                  |
+| Cannot connect to PDFOSC | &nbsp;&nbsp;&nbsp;&nbsp;Check network connectivity and firewall settings                                                      |
+| Actions not working      | &nbsp;&nbsp;&nbsp;&nbsp;Confirm a PDF document is open in PDFOSC                                                              |
+| Actions not working      | &nbsp;&nbsp;&nbsp;&nbsp;Verify Remote IP and port settings match PDFOSC configuration                                         |
 | No feedback from PDFOSC  | &nbsp;&nbsp;&nbsp;&nbsp;Verify listen port matches the PDFOSC Output Port, and the PDFOSC IP Address is the Companion machine |
-| No feedback from PDFOSC  | &nbsp;&nbsp;&nbsp;&nbsp;Is PDFOSC presenting? Page feedback is sent only in Presentation Mode |
-| Test light stays off     | &nbsp;&nbsp;&nbsp;&nbsp;Update PDFOSC to 3.1 or later (3.0.x also flashes PRESENTING on Test)|
+| No feedback from PDFOSC  | &nbsp;&nbsp;&nbsp;&nbsp;Is PDFOSC presenting? Page feedback is sent only in Presentation Mode                                 |
+| Test light stays off     | &nbsp;&nbsp;&nbsp;&nbsp;Update PDFOSC to 3.1 or later (3.0.x also flashes PRESENTING on Test)                                 |
 
 </br>
 
