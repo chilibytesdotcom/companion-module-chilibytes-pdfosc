@@ -78,6 +78,15 @@ Having issues or suggestions?
 
 ## Version History
 
+### next (1.0.7, unreleased)
+
+Docs only so far: ship them with the next code change, do not release for text alone.
+
+- New opening line: PDFOSC 3 is a native PDF presenter
+- Note on Cue: the module does not switch it, actions move the page on air
+- Next/Previous skip hidden pages; First/Last land on them
+- Action descriptions for Enter Presentation (one screen vs projector)
+
 ### v1.0.6
 
 - Test indicator now follows PDFOSC state 2 (requires PDFOSC 3.1 or later)
